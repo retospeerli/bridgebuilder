@@ -1,10 +1,11 @@
-# Brückenbauer 4.0 – Alpine Engineering
-Alle Dateien in das Hauptverzeichnis des GitHub-Pages-Repositorys kopieren. Keine externen Abhängigkeiten. Einstieg: index.html.
+# Brückenbauer 5.0 – Physik-Neubau
 
-12 Missionen und freie Werkstatt (Mission 13). In der Werkstatt Spannweite und Landschaft wählen, dann Neue Schlucht drücken. Dabei wird der Bauplan zurückgesetzt.
+Alle Dateien (ausser dem optionalen Node-Test) ins Hauptverzeichnis von GitHub Pages kopieren. Keine externen Abhängigkeiten.
 
-Bedienung: ziehen oder Start-/Zielpunkt anklicken; rechte Maustaste löscht; Z rückgängig; 1–4 Material; Leertaste Test/Abbruch. Mausrad oder +/- zoomt; Verschieben oder Umschalt-Ziehen verschiebt. Zug/Druck schaltet die axiale Verformungsanzeige um. Fahrzeugwahl und 1–3 aufeinanderfolgende Überfahrten vor dem Test wählen. Pause und Tempo während des Tests.
+## Physik
+Gelenkiges 2D-Fachwerk, 20 px/m, SI-Einheiten, Eigengewicht je Träger, 240 Hz, XPBD mit nachgiebigen axialen Elementen. Zug-/Druckkraft aus dem Constraint-Multiplikator; Druckgrenze mit Euler-Knicklast; Seile nur auf Zug. Zeitabhängiger Bruch und vereinfachte Federkontakte an zwei Fahrzeugachsen. Kein starrer Pfadzwang für die vertikale Fahrzeugposition. Vor der Einfahrt wird die Verformung der Fahrbahn unter Eigengewicht geprüft (max. 1.5 m Absenkung oder Steigung 65 %). Bei fehlender Befahrbarkeit wird abgebrochen. Die Materialwerte sind Spielparameter, keine validierten realen Baustoffquerschnitte. Fahrbahnsegmente sind gelenkig, nicht als biegesteife Durchlaufträger modelliert. Fahrzeugantrieb und Radkontakte bleiben vereinfacht. Keine identische Kopie der proprietären Referenzengine.
 
-Physik: vereinfachtes positionsbasiertes Spielmodell. Die Anzeige ist qualitativ, keine berechnete Ingenieurstatik. Fahrzeuge fahren nacheinander, nicht gleichzeitig. Werkstatt ist ein parametrischer Schluchtgenerator, kein vollständiger Geländeeditor.
+## Regressionstest
+`node test-physics.cjs` – sechs unverstrebte Fahrbahnen mit 2, 3, 4, 6, 8 und 12 Segmenten müssen scheitern; Stahlfachwerk mit vier Fahrbahnsegmenten muss für leichtes und schweres Fahrzeug bestehen. Testet Level-1-Geometrie ohne Browser; andere Levels noch nicht vollständig kalibriert.
 
-Tests: JS-Syntax, Chromium mit eingebetteten identischen Quelltexten, 9-Träger-Brücke in Level 1 mit drei erfolgreichen Überfahrten, Werkstatt und Zoom. Alle 12 Missionen sind nicht vollständig auf Lösbarkeit geprüft.
+Grafik, Editor, Sandbox, Zeitlupe und Zoom aus 4.0 bleiben erhalten.
